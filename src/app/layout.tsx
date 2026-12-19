@@ -1,30 +1,30 @@
 
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import "./globals.css";
-import WhatsAppButton from "@/components/WhatsAppButton";
-import LocationButton from "@/components/LocationButton";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Apex Hospital",
-  description: "Compassionate Care. Better Health. Brighter Future.",
+  title: "Apex Hospital | Quality Healthcare",
+  description:
+    "Apex Hospital provides quality healthcare and compassionate medical services for patients.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: ReactNode;
+  children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className="min-h-screen flex flex-col">
         <Header />
-        <main>{children}</main>
-        <WhatsAppButton />
-        <LocationButton />
+
+        <main className="flex-grow">
+          {children}
+        </main>
+
         <Footer />
       </body>
     </html>

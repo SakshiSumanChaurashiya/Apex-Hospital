@@ -2,10 +2,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
+
   const [status, setStatus] = useState<{
     type: "success" | "error";
     message: string;
@@ -13,6 +13,7 @@ export default function ContactPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     setLoading(true);
     setStatus(null);
 
@@ -38,7 +39,9 @@ export default function ContactPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Unable to send your message.");
+        throw new Error(
+          result.message || "Unable to send your message."
+        );
       }
 
       setStatus({
@@ -61,7 +64,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7FAFC]">
+    <div className="min-h-screen bg-[#F7FAFC]">
 
       {/* HERO SECTION */}
       <section className="bg-[#124B7A] px-5 py-16 text-center text-white sm:py-20">
@@ -84,7 +87,7 @@ export default function ContactPage() {
       </section>
 
       {/* CONTACT CONTENT */}
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12">
+      <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-2 lg:px-12">
 
         {/* LEFT: CONTACT INFORMATION */}
         <div>
@@ -109,13 +112,23 @@ export default function ContactPage() {
             <div className="flex gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
 
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#E4F4EC] text-[#20A464]">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
                   <circle cx="12" cy="10" r="2.5" />
                 </svg>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-bold text-[#124B7A]">
                   Hospital Address
                 </h3>
@@ -141,7 +154,17 @@ export default function ContactPage() {
             <div className="flex gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
 
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#E4F4EC] text-[#20A464]">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.94a16 16 0 0 0 6 6l1.31-1.27a2 2 0 0 1 2.11-.45c.9.35 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z" />
                 </svg>
               </div>
@@ -153,7 +176,7 @@ export default function ContactPage() {
 
                 <a
                   href="tel:+918447772830"
-                  className="mt-2 block text-sm text-gray-600 hover:text-[#20A464]"
+                  className="mt-2 block text-sm text-gray-600 transition hover:text-[#20A464]"
                 >
                   +91 84477 72830
                 </a>
@@ -169,20 +192,30 @@ export default function ContactPage() {
             <div className="flex gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
 
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#E4F4EC] text-[#20A464]">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <path d="m3 7 9 6 9-6" />
                 </svg>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-bold text-[#124B7A]">
                   Email Address
                 </h3>
 
                 <a
                   href="mailto:apex2025hospital@gmail.com"
-                  className="mt-2 block break-all text-sm text-gray-600 hover:text-[#20A464]"
+                  className="mt-2 block break-all text-sm text-gray-600 transition hover:text-[#20A464]"
                 >
                   apex2025hospital@gmail.com
                 </a>
@@ -194,7 +227,17 @@ export default function ContactPage() {
             <div className="flex gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
 
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#E4F4EC] text-[#20A464]">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 7v5l3 2" />
                 </svg>
@@ -231,7 +274,10 @@ export default function ContactPage() {
             contact you regarding your enquiry.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+          <form
+            onSubmit={handleSubmit}
+            className="mt-7 space-y-5"
+          >
 
             {/* NAME */}
             <div>
@@ -250,7 +296,8 @@ export default function ContactPage() {
                 required
                 maxLength={100}
                 autoComplete="name"
-                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"              />
+                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"
+              />
             </div>
 
             {/* EMAIL */}
@@ -270,7 +317,8 @@ export default function ContactPage() {
                 required
                 maxLength={150}
                 autoComplete="email"
-                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"              />
+                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"
+              />
             </div>
 
             {/* PHONE */}
@@ -291,14 +339,16 @@ export default function ContactPage() {
                 minLength={10}
                 maxLength={15}
                 autoComplete="tel"
-                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"              />
+                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"
+              />
             </div>
 
             {/* MESSAGE */}
             <div>
               <label
                 htmlFor="contact-message"
-                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"              >
+                className="mb-2 block text-sm font-semibold text-[#124B7A]"
+              >
                 Your Message *
               </label>
 
@@ -309,7 +359,8 @@ export default function ContactPage() {
                 placeholder="Write your message here..."
                 required
                 maxLength={3000}
-                className="w-full resize-y rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"              />
+                className="w-full resize-y rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-black placeholder:text-gray-400 outline-none transition focus:border-[#20A464] focus:ring-2 focus:ring-[#20A464]/20"
+              />
             </div>
 
             {/* STATUS MESSAGE */}
@@ -368,6 +419,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }
